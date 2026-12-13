@@ -1,0 +1,368 @@
+:root {
+  --granite-bg: #f3f1ec;
+  --panel-ivory: #fcfbf8;
+  --plum-titanium: #3b2638;
+  --plum-mid: #563551;
+  --brass-gold: #b8860b;
+  --brass-soft: #fbf4e2;
+  --jade-pass: #157a56;
+  --jade-soft: #e4f5ee;
+  --crimson-trip: #b92b3a;
+  --crimson-soft: #fce9eb;
+  --amber-warn: #b4690e;
+  --amber-soft: #fdf2e1;
+  --ink-dark: #231f20;
+  --ink-muted: #655d5e;
+  --stone-border: #dcd6ca;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: linear-gradient(180deg, #ece8df 0%, var(--granite-bg) 320px);
+  color: var(--ink-dark);
+  font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+  line-height: 1.55;
+}
+
+.lobby-frame {
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 20px 26px 46px;
+}
+
+.arch-lintel {
+  background: linear-gradient(125deg, #2a1928 0%, var(--plum-titanium) 60%, var(--plum-mid) 100%);
+  color: #fdfaf3;
+  border: 2px solid #7d5d28;
+  border-radius: 18px;
+  padding: 18px 26px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  box-shadow: 0 12px 28px rgba(59, 38, 56, 0.18);
+}
+
+.lintel-brand {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.floor-led-box {
+  background: #140c13;
+  border: 1.5px solid var(--brass-gold);
+  border-radius: 10px;
+  padding: 7px 13px;
+  text-align: center;
+  min-width: 68px;
+}
+
+.floor-led-num {
+  display: block;
+  font-family: "Consolas", "JetBrains Mono", monospace;
+  font-size: 22px;
+  font-weight: 700;
+  color: #f4c44e;
+  letter-spacing: 1px;
+}
+
+.floor-led-tag {
+  font-size: 10.5px;
+  color: #d8c8b0;
+}
+
+.lintel-title {
+  margin: 0;
+  font-family: "STZhongsong", "Noto Serif SC", "Source Han Serif SC", serif;
+  font-size: 24px;
+  letter-spacing: 1.6px;
+}
+
+.lintel-sub {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: #e6dce3;
+}
+
+.lintel-controls {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.seal-indicator {
+  padding: 6px 15px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  border: 1px solid #e2c275;
+  background: rgba(184, 134, 11, 0.22);
+  color: #ffdf91;
+}
+
+.seal-indicator.fail {
+  border-color: #ff99a4;
+  background: rgba(185, 43, 58, 0.38);
+  color: #ffd7dc;
+}
+
+.brass-action-btn {
+  background: linear-gradient(180deg, #f7e3ab 0%, #d4a438 100%);
+  color: #261723;
+  border: 1px solid #fff2cc;
+  padding: 9px 18px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.brass-action-btn:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+/* 电梯轿厢操纵盘式：双环十四枚金属圆环按键导览台 */
+.cop-button-deck {
+  margin-top: 16px;
+  background: var(--panel-ivory);
+  border: 1.5px solid var(--stone-border);
+  border-radius: 16px;
+  padding: 14px 18px;
+  box-shadow: inset 0 1px 0 #ffffff, 0 4px 14px rgba(45, 35, 30, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cop-ring-row {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.cop-round-btn {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: #f6f3ec;
+  border: 1.5px solid #cfc6b6;
+  border-radius: 999px;
+  padding: 7px 12px 7px 8px;
+  cursor: pointer;
+  color: var(--ink-dark);
+  font-size: 13.5px;
+  font-weight: 600;
+  transition: all 0.14s ease;
+}
+
+.cop-round-btn:hover {
+  border-color: var(--brass-gold);
+  background: var(--brass-soft);
+}
+
+.cop-key-cap {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #e5dec9;
+  border: 1.5px solid #a69573;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Consolas", monospace;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #46372b;
+  flex-shrink: 0;
+}
+
+.cop-round-btn.active {
+  background: var(--plum-titanium);
+  border-color: var(--brass-gold);
+  color: #fff8e8;
+  box-shadow: 0 3px 10px rgba(59, 38, 56, 0.25);
+}
+
+.cop-round-btn.active .cop-key-cap {
+  background: #f3c653;
+  border-color: #fff3cc;
+  color: #261623;
+  box-shadow: 0 0 7px rgba(243, 198, 83, 0.85);
+}
+
+/* 主体中庭双翼：左翼垂直八层井道剖面塔 + 右翼机电核验台 */
+.atrium-workspace {
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: 335px minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.shaft-tower-card,
+.right-pane-banner,
+.metrics-strip-card,
+.ledger-table-card,
+.trace-chart-card {
+  background: var(--panel-ivory);
+  border: 1px solid var(--stone-border);
+  border-radius: 14px;
+  padding: 16px 20px;
+}
+
+.right-column-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.right-pane-banner {
+  border-left: 5px solid var(--brass-gold);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.right-pane-banner h2 {
+  margin: 0;
+  font-family: "STZhongsong", "Noto Serif SC", serif;
+  font-size: 20px;
+  color: var(--plum-titanium);
+}
+
+.right-pane-banner p {
+  margin: 4px 0 0;
+  font-size: 13.5px;
+  color: var(--ink-muted);
+}
+
+.section-bar {
+  margin: 0 0 12px;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--plum-titanium);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.kpi-matrix {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 11px;
+}
+
+.kpi-matrix.six {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.kpi-cell {
+  background: #f5f2ea;
+  border: 1px solid var(--stone-border);
+  border-radius: 10px;
+  padding: 11px 13px;
+}
+
+.kpi-name {
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+
+.kpi-val {
+  margin-top: 4px;
+  font-family: "Consolas", "JetBrains Mono", monospace;
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--plum-titanium);
+}
+
+.notes-stack {
+  margin: 13px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.notes-stack li {
+  background: var(--brass-soft);
+  border: 1px solid #ead9b0;
+  border-radius: 8px;
+  padding: 8px 13px;
+  font-size: 13.5px;
+  color: #3d2e1e;
+}
+
+.lift-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+.lift-table th {
+  text-align: left;
+  background: #efeae0;
+  color: var(--plum-titanium);
+  padding: 10px 12px;
+  border-bottom: 2px solid #d3cab9;
+  font-weight: 700;
+}
+
+.lift-table td {
+  padding: 9px 12px;
+  border-bottom: 1px solid #ebe6dc;
+}
+
+.lift-table tbody tr:hover {
+  background: #faf6ec;
+}
+
+.pill {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.pill-jade {
+  background: var(--jade-soft);
+  color: var(--jade-pass);
+}
+
+.pill-amber {
+  background: var(--amber-soft);
+  color: var(--amber-warn);
+}
+
+.pill-crimson {
+  background: var(--crimson-soft);
+  color: var(--crimson-trip);
+}
+
+.shaft-meta-box {
+  margin-top: 10px;
+  background: #f6f3eb;
+  border: 1px solid var(--stone-border);
+  border-radius: 9px;
+  padding: 9px 11px;
+  font-size: 12.5px;
+  color: var(--ink-dark);
+}
+
+@media (max-width: 1100px) {
+  .cop-ring-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .atrium-workspace {
+    grid-template-columns: 1fr;
+  }
+}
